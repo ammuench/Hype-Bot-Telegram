@@ -77,7 +77,7 @@ export class TheDarkWebProfessor {
   }
 
   private giveJBPQuote() {
-    this.HBot.onText(/^\/jbp/gi, (msg, match) => {
+    this.HBot.onText(/^\/jbp/gi, (msg) => {
       this.HBot.sendMessage(msg.chat.id, this.genJBPQuote(), {
         parse_mode: "HTML",
       });

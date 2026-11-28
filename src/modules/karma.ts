@@ -33,7 +33,7 @@ export class Karma {
     });
   }
 
-  private setKarma(userId: string, newKarma: number): Promise<any> {
+  private setKarma(userId: string, newKarma: number): Promise<void> {
     return new Promise((resolve, reject) => {
       this.karmaDB
         .doc(userId)
@@ -53,12 +53,12 @@ export class Karma {
   }
 
   private giveKarma(): void {
-    this.HBot.onText(/\+\+/, (msg, match) => {
-      if (!msg.text.match(/(\-\-|—)/)) {
+    this.HBot.onText(/\+\+/, (msg) => {
+      if (!msg.text.match(/(--|—)/)) {
         this.karmaUp(msg);
       }
     });
-    this.HBot.onText(/(\-\-|—)$/, (msg, match) => {
+    this.HBot.onText(/(--|—)$/, (msg) => {
       if (!msg.text.match(/\+\+/)) {
         this.karmaDown(msg);
       }
@@ -259,7 +259,7 @@ export class Karma {
       const listTextBot10 = `<i>Karma Bottom 10</i>\n\n${listTextBot10Array.join("\n")}`;
       this.HBot.sendMessage(msg.chat.id, listTextTop10, { parse_mode: "HTML" });
       this.HBot.sendMessage(msg.chat.id, listTextBot10, { parse_mode: "HTML" });
-    } catch (e) {
+    } catch {
       console.log("error fetching karma list");
     }
   }

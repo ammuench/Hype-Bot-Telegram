@@ -15,30 +15,23 @@ export class MTGSearch {
    */
   private setMTGCommandParser(): void {
     // Listener for messages beginning with '/mtg'
-    this.HBot.onText(
-      /^\/mtg/i,
-      (msg: TelegramBot.Message, match: any): void => {
-        const commandArray: string[] = msg.text.split(" ");
-        if (commandArray.length === 1) {
-          // TODO - Possibly integrate with native help commands?
-          this.showMissingQuery(msg);
+    this.HBot.onText(/^\/mtg/i, (msg: TelegramBot.Message): void => {
+      const commandArray: string[] = msg.text.split(" ");
+      if (commandArray.length === 1) {
+        // TODO - Possibly integrate with native help commands?
+        this.showMissingQuery(msg);
+      } else {
+        const fullQueryString: string = commandArray
+          .splice(1, commandArray.length)
+          .join(" ");
+        const queryObject: any = this.parseQueryString(fullQueryString);
+        if (queryObject.flags && queryObject.flags.random) {
+          this.getRandomMTGCard(msg);
         } else {
-          const fullQueryString: string = commandArray
-            .splice(1, commandArray.length)
-            .join(" ");
-          const queryObject: any = this.parseQueryString(fullQueryString);
-          if (queryObject.flags && queryObject.flags.random) {
-            this.getRandomMTGCard(msg);
-          } else {
-            this.searchMTGCards(
-              msg,
-              queryObject.queryString,
-              queryObject.flags
-            );
-          }
+          this.searchMTGCards(msg, queryObject.queryString, queryObject.flags);
         }
       }
-    );
+    });
 
     // Listener for the 'text' event from Telegram. Used to listen for possible user selections of keyboard options.
     this.HBot.on("text", (msg: TelegramBot.Message) => {
@@ -116,7 +109,7 @@ export class MTGSearch {
   private searchMTGCards(
     msg: TelegramBot.Message,
     queryString: string,
-    params?: any
+    _params?: any
   ): void {
     this.HBot.sendMessage(
       msg.chat.id,

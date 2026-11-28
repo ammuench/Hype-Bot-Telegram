@@ -12,7 +12,7 @@ export class TextResponses {
   }
 
   private setVolcelResponse(): void {
-    this.HBot.onText(/^\/volcel/i, (msg: any, match: any): void => {
+    this.HBot.onText(/^\/volcel/i, (msg: any): void => {
       const VOLCEL_POLICE_IMG = "https://i.imgur.com/P5UMuVz.jpg";
       const volcelResponse =
         `🚨 WARNING WARNING 🚨 \n\n` +
@@ -25,7 +25,7 @@ export class TextResponses {
   }
 
   private setBasicHypeResponses(): void {
-    this.HBot.onText(/h+y+p+e+/i, (msg: any, match: any): void => {
+    this.HBot.onText(/h+y+p+e+/i, (msg: any): void => {
       this.HBot.sendMessage(
         msg.chat.id,
         hypeResponses[Math.floor(Math.random() * hypeResponses.length)]
@@ -34,7 +34,7 @@ export class TextResponses {
   }
 
   private setBasicTextCommands(): void {
-    this.HBot.onText(/^\/shrug/i, (msg: any, match: any): void => {
+    this.HBot.onText(/^\/shrug/i, (msg: any): void => {
       this.HBot.sendMessage(msg.chat.id, "¯\\_(ツ)_/¯");
     });
 

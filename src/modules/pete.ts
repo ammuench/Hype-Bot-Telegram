@@ -86,7 +86,7 @@ export class RatQuotes {
   }
 
   private getPeteQuote() {
-    this.HBot.onText(/^\/mayopete/gi, (msg, match) => {
+    this.HBot.onText(/^\/mayopete/gi, (msg) => {
       this.HBot.sendMessage(msg.chat.id, this.genPeteQuote(), {
         parse_mode: "HTML",
       });
