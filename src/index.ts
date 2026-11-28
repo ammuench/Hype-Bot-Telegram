@@ -1,24 +1,26 @@
 // Vendor Libs
-const config = require("../config.json");
+import config from "../config.json" with { type: "json" };
 
-import * as Firebase from "firebase-admin";
-const FirebaseCredentials = require("../firebase-credentials.json");
-import * as TelegramBot from "node-telegram-bot-api";
+import Firebase from "firebase-admin";
+import FirebaseCredentials from "../firebase-credentials.json" with { type: "json" };
+import TelegramBot from "node-telegram-bot-api";
 
 // Import Modules
-import { TheDarkWebProfessor } from "./modules/jordan";
-import { Karma } from "./modules/karma";
-import { MTGSearch } from "./modules/mtg-search";
-import { RatQuotes } from "./modules/pete";
-import { TextResponses } from "./modules/text-responses";
-import { HypeAI } from "./modules/ai-responses";
+import { TheDarkWebProfessor } from "./modules/jordan.ts";
+import { Karma } from "./modules/karma.ts";
+import { MTGSearch } from "./modules/mtg-search.ts";
+import { RatQuotes } from "./modules/pete.ts";
+import { TextResponses } from "./modules/text-responses.ts";
+import { HypeAI } from "./modules/ai-responses.ts";
 
 const token = config.BOT_TOKEN;
 
 const MyTelegramBot = new TelegramBot(token, { polling: true });
 
 Firebase.initializeApp({
-  credential: Firebase.credential.cert(FirebaseCredentials),
+  credential: Firebase.credential.cert(
+    FirebaseCredentials as Firebase.ServiceAccount
+  ),
 });
 
 const db = Firebase.firestore();

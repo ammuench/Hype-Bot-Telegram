@@ -8,20 +8,14 @@
   "keywords": [
     ""
   ],
-  "files": [
-    "lib"
-  ],
-  "main": "lib/index.js",
-  "typings": "lib/index.d.ts",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "test": "vitest run",
-    "build": "tsc --pretty",
-    "start": "node dist/index.js",
-    "dev": "npm run build && npm start",
+    "start": "node src/index.ts",
+    "dev": "node --watch src/index.ts",
     "prepare": "lefthook install"
   },
   "dependencies": {
@@ -41,5 +35,6 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "type": "module"
 }

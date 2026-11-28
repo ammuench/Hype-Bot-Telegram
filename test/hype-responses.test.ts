@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hypeResponses } from "../src/helpers/hype-responses";
+import { hypeResponses } from "../src/helpers/hype-responses.ts";
 
 describe("hypeResponses", () => {
   it("is a non-empty list of strings", () => {

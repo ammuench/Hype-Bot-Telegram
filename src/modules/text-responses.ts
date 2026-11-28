@@ -1,5 +1,5 @@
-import TelegramBot = require("node-telegram-bot-api");
-import { hypeResponses } from "../helpers/hype-responses";
+import TelegramBot from "node-telegram-bot-api";
+import { hypeResponses } from "../helpers/hype-responses.ts";
 
 export class TextResponses {
   private HBot: TelegramBot;
