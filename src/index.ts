@@ -6,7 +6,6 @@ const FirebaseCredentials = require("../firebase-credentials.json");
 import * as TelegramBot from "node-telegram-bot-api";
 
 // Import Modules
-import { DotaMatches } from "./modules/dota-matches";
 import { TheDarkWebProfessor } from "./modules/jordan";
 import { Karma } from "./modules/karma";
 import { MTGSearch } from "./modules/mtg-search";
@@ -26,7 +25,6 @@ const db = Firebase.firestore();
 
 new TextResponses(MyTelegramBot);
 new Karma(MyTelegramBot, db);
-new DotaMatches(MyTelegramBot);
 new TheDarkWebProfessor(MyTelegramBot);
 new MTGSearch(MyTelegramBot);
 new RatQuotes(MyTelegramBot);

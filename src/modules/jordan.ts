@@ -1,4 +1,3 @@
-import * as Firebase from "firebase-admin";
 import * as TelegramBot from "node-telegram-bot-api";
 
 export class TheDarkWebProfessor {
