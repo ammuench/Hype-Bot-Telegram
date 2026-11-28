@@ -4,7 +4,7 @@ We're gonna ruin out telegram group chat with this thing
 
 ## Requirements
 
-- Node.js 24+ (runs TypeScript directly, no build step)
+- Node.js 26+ (runs TypeScript directly, no build step). `.node-version` pins it for fnm, nvm, etc.
 - pnpm
 
 ## Setup
