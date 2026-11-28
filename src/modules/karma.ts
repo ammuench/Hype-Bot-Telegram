@@ -1,10 +1,11 @@
+import type { CollectionReference, Firestore } from "firebase-admin/firestore";
 import TelegramBot from "node-telegram-bot-api";
 
 export class Karma {
-  private karmaDB: FirebaseFirestore.CollectionReference;
+  private karmaDB: CollectionReference;
   private HBot: TelegramBot;
 
-  constructor(botReference: TelegramBot, db: FirebaseFirestore.Firestore) {
+  constructor(botReference: TelegramBot, db: Firestore) {
     this.karmaDB = db.collection("karma");
     this.HBot = botReference;
     this.giveKarma();
@@ -17,11 +18,10 @@ export class Karma {
         .get()
         .then((user) => {
           if (!user.exists) {
-            this.karmaDB.doc(userId).set({
-              karma: 0,
-              name,
-            });
-            resolve(0);
+            this.karmaDB
+              .doc(userId)
+              .set({ karma: 0, name })
+              .then(() => resolve(0), reject);
           } else {
             resolve(user.data().karma as number);
           }
@@ -37,14 +37,8 @@ export class Karma {
     return new Promise((resolve, reject) => {
       this.karmaDB
         .doc(userId)
-        .get()
-        .then((user) => {
-          this.karmaDB.doc(userId).set({
-            karma: newKarma,
-            name: user.data().name,
-          });
-          resolve();
-        })
+        .set({ karma: newKarma }, { merge: true })
+        .then(() => resolve())
         .catch((err) => {
           console.log(err);
           reject();

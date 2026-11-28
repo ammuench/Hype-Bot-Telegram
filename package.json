@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.6.0",
-    "firebase-admin": "^8.9.2",
+    "firebase-admin": "^13.10.0",
     "node-telegram-bot-api": "^0.40.0",
     "scryfall-sdk": "^1.1.0"
   },

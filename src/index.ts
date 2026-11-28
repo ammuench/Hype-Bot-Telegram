@@ -1,7 +1,8 @@
 // Vendor Libs
 import config from "../config.json" with { type: "json" };
 
-import Firebase from "firebase-admin";
+import { cert, initializeApp, type ServiceAccount } from "firebase-admin/app";
+import { getFirestore } from "firebase-admin/firestore";
 import FirebaseCredentials from "../firebase-credentials.json" with { type: "json" };
 import TelegramBot from "node-telegram-bot-api";
 
@@ -17,13 +18,11 @@ const token = config.BOT_TOKEN;
 
 const MyTelegramBot = new TelegramBot(token, { polling: true });
 
-Firebase.initializeApp({
-  credential: Firebase.credential.cert(
-    FirebaseCredentials as Firebase.ServiceAccount
-  ),
+initializeApp({
+  credential: cert(FirebaseCredentials as ServiceAccount),
 });
 
-const db = Firebase.firestore();
+const db = getFirestore();
 
 new TextResponses(MyTelegramBot);
 new Karma(MyTelegramBot, db);
