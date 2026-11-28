@@ -18,7 +18,7 @@ export class MTGSearch {
   private setMTGCommandParser(): void {
     // Listener for messages beginning with '/mtg'
     this.HBot.onText(/^\/mtg/i, (msg: TelegramBot.Message): void => {
-      const commandArray: string[] = msg.text.split(" ");
+      const commandArray: string[] = (msg.text ?? "").split(" ");
       if (commandArray.length === 1) {
         // TODO - Possibly integrate with native help commands?
         this.showMissingQuery(msg);
@@ -37,7 +37,7 @@ export class MTGSearch {
 
     // Listener for the 'text' event from Telegram. Used to listen for possible user selections of keyboard options.
     this.HBot.on("text", (msg: TelegramBot.Message) => {
-      if (this.cardResultsByUserId[msg.from.id]) {
+      if (msg.from && this.cardResultsByUserId[msg.from.id]) {
         this.respondToMTGKeyboardReply(msg);
       }
     });
@@ -87,9 +87,9 @@ export class MTGSearch {
   private getRandomMTGCard(msg: TelegramBot.Message): void {
     Cards.random().then(
       (card: any) => {
-        const priceCaption: string = card.usd
+        const priceCaption: string | undefined = card.usd
           ? `USD Price: $${card.usd}`
-          : null;
+          : undefined;
         this.HBot.sendPhoto(msg.chat.id, `${card.image_uris.normal}`, {
           caption: priceCaption,
         });
@@ -146,7 +146,7 @@ export class MTGSearch {
           // If there's only one card, we send the info/image directly.
           this.sendSingleCardResult(msg, cardResults[0]);
         } else {
-          const cardMatchFromName: Card = cardResults.find(
+          const cardMatchFromName: Card | undefined = cardResults.find(
             (card) => card.name.toLowerCase() === queryString.toLowerCase()
           );
           if (cardMatchFromName) {
@@ -183,7 +183,9 @@ export class MTGSearch {
    * @param card - The Card data fetched from ScryFall.
    */
   private sendSingleCardResult(msg: TelegramBot.Message, card: any): void {
-    const priceCaption: string = card.usd ? `USD Price: $${card.usd}` : null;
+    const priceCaption: string | undefined = card.usd
+      ? `USD Price: $${card.usd}`
+      : undefined;
     if (card.card_faces) {
       // Multi faced card case
       card.card_faces.forEach((cardFace: any, index: number) => {
@@ -240,7 +242,7 @@ export class MTGSearch {
     });
 
     // Associate the full results list to the message ID to use while interacting with our dialogues.
-    this.cardResultsByUserId[msg.from.id] = userCards;
+    if (msg.from) this.cardResultsByUserId[msg.from.id] = userCards;
 
     this.HBot.sendMessage(msg.chat.id, message, {
       reply_markup: {
@@ -261,10 +263,11 @@ export class MTGSearch {
    * @param msg - The message replying to/from the keyboard initially sent
    */
   private respondToMTGKeyboardReply(msg: TelegramBot.Message): void {
+    if (!msg.text || !msg.from) return;
     const messageText: string = msg.text;
     const userId: number = msg.from.id;
     const cards: Card[] = this.cardResultsByUserId[userId];
-    const targetCard: Card = cards.find((card: Card) => {
+    const targetCard: Card | undefined = cards.find((card: Card) => {
       if (card.card_faces) {
         // Multi faced card case
         return messageText === card.name + " - " + card.card_faces[0].type_line;

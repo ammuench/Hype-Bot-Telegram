@@ -46,6 +46,7 @@ export class HypeAI {
 
   private hypeAiRespond() {
     this.HBot.onText(/^\/ask (.+)/gi, (msg, match) => {
+      if (!match) return;
       if (Boolean(match[1].trim()) && match[1].trim().length > 10) {
         this.handleAiPrompt(match[1])
           .then((aiRes) => {
