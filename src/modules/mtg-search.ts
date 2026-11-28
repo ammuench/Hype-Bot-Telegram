@@ -1,5 +1,7 @@
 import TelegramBot from "node-telegram-bot-api";
-import { Cards, type Card } from "scryfall-sdk";
+import { Cards, setAgent, type Card } from "scryfall-sdk";
+
+setAgent("HypeBot", "1.0.0");
 
 export class MTGSearch {
   private HBot: TelegramBot;
